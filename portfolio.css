@@ -17,6 +17,11 @@
 
   --max-width: 1080px;
   --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --radius-card: 18px;
+  --radius-media: 14px;
+  --shadow-soft: 0 12px 44px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 6px 22px rgba(0, 0, 0, 0.5);
 }
 
 *, *::before, *::after {
@@ -293,14 +298,6 @@ body[data-mode="create"] .view-tech {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-}
-
-.hero-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: var(--text-muted);
 }
 
 .hero-heading {
@@ -2140,32 +2137,10 @@ body.is-presenter-mode .pres-slide.is-active {
   max-width: 580px;
 }
 
-.about-meta-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-subtle);
-  margin-top: 0.5rem;
-}
-
-.meta-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.meta-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  color: var(--text-muted);
-}
-
-.meta-val {
+.about-credentials {
   font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
+  color: var(--text-faint);
+  letter-spacing: 0.02em;
 }
 
 @media (max-width: 860px) {
@@ -2346,40 +2321,6 @@ body.is-presenter-mode .pres-slide.is-active {
   filter: contrast(105%) brightness(103%);
 }
 
-.tile-caption {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 50%, rgba(5, 5, 5, 0.88) 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.5rem;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 350ms var(--ease-smooth), transform 350ms var(--ease-smooth);
-}
-
-.photo-tile:hover .tile-caption,
-.photo-tile:focus-visible .tile-caption {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.caption-title {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--text-primary);
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-}
-
-.caption-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-top: 0.2rem;
-}
-
 /* Photo Archive Header CTA */
 .photo-archive-cta {
   font-family: var(--font-mono);
@@ -2426,13 +2367,6 @@ body.is-presenter-mode .pres-slide.is-active {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-}
-
-.banner-tag {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  color: var(--text-muted);
 }
 
 .banner-heading {
@@ -3410,19 +3344,6 @@ body.is-presenter-mode .pres-slide.is-active {
   padding-top: 6.5rem;
 }
 
-.create-hero-flow .create-seq-kicker {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition: opacity 550ms var(--ease-smooth),
-              transform 550ms var(--ease-smooth);
-}
-
-.create-hero-flow.is-revealed .create-seq-kicker {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  transition-delay: 100ms;
-}
-
 .create-hero-flow .heading-line {
   display: block;
   opacity: 0;
@@ -3797,15 +3718,6 @@ body.is-presenter-mode .pres-slide.is-active {
 .gh-card-icon {
   color: var(--text-primary);
   opacity: 0.9;
-}
-
-.gh-card-heading {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  font-weight: 600;
 }
 
 .gh-live-badge {
@@ -4231,43 +4143,7 @@ div.archive-item:hover .archive-tech {
   box-shadow: none;
 }
 
-/* Gallery hand-off: a hairline row and an underlined text link, not a filled box */
-.gallery-open-banner,
-.gallery-open-banner:hover {
-  background: transparent;
-  border: none;
-  border-top: 1px solid var(--border-subtle);
-  border-radius: 0;
-  padding: 2rem 0 0;
-}
-
-.banner-tag {
-  color: var(--text-faint);
-}
-
-.banner-link {
-  background: transparent;
-  color: var(--text-primary);
-  padding: 0 0 2px;
-  border-bottom: 1px solid var(--text-primary);
-  border-radius: 0;
-}
-
-.banner-link:hover {
-  opacity: 0.7;
-  transform: none;
-}
-
-@media (max-width: 860px) {
-  .gallery-open-banner {
-    padding: 1.75rem 0 0;
-  }
-
-  .banner-link {
-    width: auto;
-    min-height: 40px;
-  }
-}
+/* Gallery hand-off card is restored by the soft pass at the end of this file */
 
 @media (max-width: 580px) {
   /* Short facts pair up instead of stacking one per screen row */
@@ -4290,15 +4166,6 @@ div.archive-item:hover .archive-tech {
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-
-.systems-swipe-cue {
-  display: none;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--text-faint);
 }
 
 .minimal-systems-list {
@@ -4400,10 +4267,6 @@ div.archive-item:hover .archive-tech {
     padding: 3rem 0 2rem;
   }
 
-  .systems-swipe-cue {
-    display: inline-block;
-  }
-
   .minimal-systems-list {
     flex-direction: row;
     overflow-x: auto;
@@ -4502,3 +4365,157 @@ div.archive-item:hover .archive-tech {
 
 
 
+/* ---------------------------------------------------------------------------
+   SOFT DESIGN PASS (2026-11-28)
+   Softens the brutalist edges: rounded surfaces instead of hairline boxes,
+   whitespace instead of 1px section rules, floating glass pill controls,
+   and ambient monochrome shadows. Palette, type, and the shutter motion
+   language are unchanged. Mirrors the soft contract in docs/design-system-prompt.md.
+--------------------------------------------------------------------------- */
+
+/* Structure: whitespace carries the rhythm, no 1px fences */
+.site-header,
+.featured-project,
+.about-discipline-section,
+.project-archive,
+.photo-archive,
+.philosophy-section,
+.featured-systems-section,
+.site-footer,
+.footer-bar,
+.gh-card-header,
+.gh-card-footer {
+  border: none;
+}
+
+.archive-item {
+  border-bottom: none;
+}
+
+/* Media surfaces: rounded corners with soft ambient depth */
+.crossfade-container,
+.system-snippet-frame,
+.portrait-frame.instagram-ratio,
+.photo-tile {
+  border: none;
+  border-radius: var(--radius-media);
+  box-shadow: var(--shadow-soft);
+}
+
+.photo-tile:hover {
+  box-shadow: var(--shadow-soft);
+}
+
+/* Floating controls become glass pills */
+.cf-view-toggle,
+.crossfade-badge,
+.crossfade-indicators,
+.cf-video-hud,
+.cf-nav-btn,
+.portrait-tag-pill,
+.back-to-top {
+  border: none;
+  border-radius: 9999px;
+  box-shadow: var(--shadow-float);
+}
+
+.cf-view-btn,
+.cf-vhud-btn {
+  border-radius: 9999px;
+}
+
+.cf-view-btn.is-active {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.crossfade-badge:hover,
+.cf-nav-btn:hover,
+.back-to-top:hover {
+  border-color: transparent;
+}
+
+/* GitHub card joins the rounded surface family */
+.github-contributions-card {
+  border: none;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.github-contributions-card:hover {
+  border-color: transparent;
+}
+
+.gh-live-badge {
+  border: none;
+}
+
+/* Gallery hand-off returns to a soft card with a pill action */
+.gallery-open-banner,
+.gallery-open-banner:hover {
+  background: rgba(17, 17, 17, 0.65);
+  border: none;
+  border-radius: var(--radius-card);
+  padding: 2rem 2.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.gallery-open-banner:hover {
+  background: rgba(23, 23, 23, 0.85);
+}
+
+.banner-link {
+  background: var(--text-primary);
+  color: #050505;
+  padding: 0.75rem 1.5rem;
+  border-bottom: none;
+  border-radius: 9999px;
+}
+
+.banner-link:hover {
+  opacity: 0.85;
+  transform: none;
+}
+
+@media (max-width: 860px) {
+  .gallery-open-banner {
+    padding: 1.75rem;
+  }
+
+  .banner-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Photo filters read as pills, not underlined labels */
+.photo-filters {
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.filter-btn {
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: color 200ms var(--ease-smooth), background-color 200ms var(--ease-smooth);
+}
+
+.filter-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.filter-btn.is-active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.filter-btn::after {
+  display: none;
+}
+
+/* Shutter blades lose the 2px white edge glow */
+.cf-shutter-blade.wipe-rtl-in,
+.cf-shutter-blade.wipe-ltr-in {
+  box-shadow: none;
+}

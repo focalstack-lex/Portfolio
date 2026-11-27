@@ -454,18 +454,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const heroHeading = document.querySelector(".hero-elem-heading");
-    const heroKicker = document.querySelector(".hero-elem-kicker");
-    if (heroHeading && heroKicker) {
+    if (heroHeading) {
       let ticking = false;
       window.addEventListener("scroll", () => {
         if (!ticking) {
           window.requestAnimationFrame(() => {
             const scrollY = window.scrollY;
             if (scrollY < 400) {
-              const moveY = Math.min(scrollY * 0.12, 28);
-              const kickerOpacity = Math.max(1 - scrollY * 0.005, 0.2);
-              heroHeading.style.transform = `translate3d(0, -${moveY}px, 0)`;
-              heroKicker.style.opacity = kickerOpacity;
+            const moveY = Math.min(scrollY * 0.12, 28);
+            heroHeading.style.transform = `translate3d(0, -${moveY}px, 0)`;
             }
             ticking = false;
           });

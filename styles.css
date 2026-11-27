@@ -65,7 +65,6 @@ a {
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 2.5rem;
-  border-bottom: 1px solid var(--border-subtle);
   z-index: 20;
   background: var(--bg-primary);
 }
@@ -125,9 +124,6 @@ a {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--text-muted);
-  background: var(--bg-primary);
-  padding: 0.35rem 1rem;
-  border: 1px solid var(--border-subtle);
 }
 
 /* ---------------------------------------------------------------------------
@@ -272,13 +268,11 @@ html.has-landing-entrance .landing-shutter-layer {
 .landing-shutter-layer.shutter-from-left {
   transform-origin: left center;
   transform: scaleX(1);
-  box-shadow: 2px 0 0 rgba(255, 255, 255, 0.15);
 }
 
 .landing-shutter-layer.shutter-from-right {
   transform-origin: right center;
   transform: scaleX(1);
-  box-shadow: -2px 0 0 rgba(255, 255, 255, 0.15);
 }
 
 .landing-shutter-layer.shutter-to-left-out {
@@ -289,27 +283,6 @@ html.has-landing-entrance .landing-shutter-layer {
 .landing-shutter-layer.shutter-to-right-out {
   transform-origin: right center;
   transform: scaleX(0);
-}
-
-/* Vertical Line Divider */
-.split-divider {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--border-subtle);
-  transform: translateX(-50%);
-  pointer-events: none;
-  z-index: 10;
-  transition: opacity 300ms ease;
-}
-
-.landing-split.hover-tech .split-divider,
-.landing-split.hover-create .split-divider,
-.landing-split.expand-tech .split-divider,
-.landing-split.expand-create .split-divider {
-  opacity: 0;
 }
 
 /* ---------------------------------------------------------------------------
@@ -402,8 +375,8 @@ html.has-landing-entrance .landing-shutter-layer {
   color: var(--text-primary);
   margin-top: 1.35rem;
   padding: 0.55rem 1.35rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  border: none;
   border-radius: 9999px;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -421,7 +394,6 @@ html.has-landing-entrance .landing-shutter-layer {
 .landing-split.hover-create .side-create .side-enter {
   background: #F2F2F0;
   color: #050505;
-  border-color: #F2F2F0;
   opacity: 1;
   box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
 }
@@ -441,7 +413,6 @@ html.has-landing-entrance .landing-shutter-layer {
   align-items: center;
   padding: 1.25rem 2.5rem;
   padding-right: 5rem;
-  border-top: 1px solid var(--border-subtle);
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.08em;
@@ -470,11 +441,9 @@ html.has-landing-entrance .landing-shutter-layer {
 
   .prompt-bar {
     position: static;
-    border-bottom: 1px solid var(--border-subtle);
   }
 
   .prompt-text {
-    border: none;
     padding: 0.75rem 1.5rem;
   }
 
@@ -490,10 +459,6 @@ html.has-landing-entrance .landing-shutter-layer {
     padding: 3.5rem 1.5rem;
   }
 
-  .side-tech {
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
   .split-divider {
     display: none;
   }
@@ -505,7 +470,6 @@ html.has-landing-entrance .landing-shutter-layer {
   .side-enter {
     opacity: 1;
     background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.25);
     margin-top: 1.25rem;
     padding: 0.65rem 1.5rem;
   }
